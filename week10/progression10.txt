@@ -1,0 +1,41 @@
+ใช้ event DOMContentLoaded เพื่อรอให้ DOM โหลดเสร็จก่อน
+เข้าถึง id ของ input ทุกตัว เช่น nameInput, colorInput, sizeInput, saveBtn, resetBtn
+สร้าง ตัวแปรเก็บค่าใน localStorage โดยใช้ localStorage.getItem() แล้วตั้งชื่อคีย์ เช่น
+pref:name สำหรับชื่อ
+pref:bg สำหรับสีพื้นหลัง
+pref:size สำหรับขนาดตัวอักษร
+ทำการ ตรวจสอบว่ามีค่าที่บันทึกไว้หรือไม่
+ถ้ามีค่า → ให้นำค่ามาแสดงผล เช่น
+เปลี่ยนข้อความ <span id="who"> เป็นชื่อที่เก็บไว้
+เปลี่ยนสีพื้นหลังของ preview เป็นค่าที่เคยตั้ง
+เปลี่ยนขนาดตัวอักษรตามที่เคยบันทึก
+ถ้าไม่มีค่า → ตั้งค่าเริ่มต้น (default) เช่น
+name = "Guest"
+bg = "#fafafa"
+size = 16
+ใช้ event click กับปุ่ม Save
+ดึงค่าปัจจุบันของ input ทั้งหมด
+ใช้ localStorage.setItem() เพื่อบันทึกค่าลง storage
+นำค่าที่เปลี่ยนใหม่มาอัปเดตหน้าจอทันที (replace ค่าเก่า)
+ใช้ event click กับปุ่ม Reset
+ใช้ localStorage.clear() เพื่อล้างค่าที่เก็บไว้ทั้งหมด
+เปลี่ยนทุกค่าในหน้าเว็บกลับเป็น default
+ตั้งค่า value ของแต่ละ input ให้กลับไปเหมือนตอนเริ่มต้น
+
+function loadQuotes()
+สร้างตัวแปรเพื่อ อ่านค่าจาก localStorage โดยใช้ getItem('load')
+ตรวจสอบว่ามีค่าหรือไม่
+ใช้ try...catch(e) เพื่อป้องกัน error กรณี JSON เสียรูปแบบ
+ถ้ามีค่า ให้ JSON.parse() เพื่อแปลง string → array
+ใช้ forEach() loop ผ่านแต่ละ quote
+ตรวจสอบว่ามี content และ author หรือไม่
+ถ้ามี เรียกใช้ addQuote(content, author)
+เมื่อเพิ่มครบแล้ว ให้แทนที่ quotes เก่าด้วย getAllQuotes() ที่อัปเดตล่าสุด
+จากนั้นเรียก renderQuotes() เพื่อแสดงบนหน้าเว็บ
+function saveQuotes()
+สร้างตัวแปรเพื่อ เก็บ quotes ทั้งหมด โดยเรียก getAllQuotes()
+ตรวจสอบว่าเจอค่าไหม
+ตรวจสอบจำนวน quote โดยใช้ .length
+ถ้า length === 0 (ไม่มี quote) → ใช้ localStorage.removeItem('load') เพื่อลบออกจาก storage
+ถ้ามี quote → แปลง array เป็น string ด้วย JSON.stringify()
+ใช้ localStorage.setItem('load', parsedQuotes) เพื่อบันทึกข้อมูลลง storage

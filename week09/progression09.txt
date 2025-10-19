@@ -1,0 +1,35 @@
+import ทุกฟังก์ชันที่เกี่ยวกับ quotes มาจาก quote.js
+
+ข้าถึง id ของทุกตัวที่ต้องใช้ด้วย getElementById()
+(เช่น form, contentInput, authorInput, idInput, quote-list, randomBtn, ฯลฯ)
+เข้าถึง ทุก element ที่อยู่ภายใน <div id="randomQuoteDisplay">
+(เช่น ตัวแสดงผลข้อความสุ่ม, กล่องข้อความ, label ภายใน div นี้)
+
+สร้าง element ทั้งหมด 5 ตัว:
+div (เป็น container หลัก)
+p สองตัว (เก็บ author และ content)
+ปุ่ม edit และปุ่ม delete
+ตั้งค่าให้ div
+เพิ่ม dataset.id = quote.id เพื่อผูก DOM กับ quote ตัวนั้น
+ตั้งค่ากับ author และ content
+ใส่ textContent ตามข้อมูล author, content ที่รับมา
+ตั้งค่าปุ่ม Edit ใส่คลาส class = 'edit-btn' เพื่อเชื่อมกับ CSS ใส่ textContent = 'Edit' ใส่ dataset.id = quote.id
+ผูก click event: เมื่อกดแล้ว ดึงค่าใหม่จาก input และ แทนที่ค่าเดิม ของ quote (อัปเดตทั้งใน data และบน DOM)
+ตั้งค่าปุ่ม Delete ใส่คลาส class = 'delete-btn' ใส่ textContent = 'Delete' ผูก click event:
+เรียก deleteQuote(quote.id) เพื่อลบออกจากคลัง quotes (data layer) เรียก deleteQuoteFromDOM(quote.id) เพื่อลบ element ออกจากหน้า
+จัดวางลำดับ: append content, author, edit, delete ลงใน div คืนค่า div (ให้ฟังก์ชันอื่นเอาไปใช้งานต่อ)
+
+ใช้ .preventDefault() เพื่อกันการ refresh หน้า
+สร้างตัวแปรเก็บค่าที่มาจากฟอร์ม: content, author, id
+เช็ค id ว่ามีอยู่ในระบบไหม ถ้าไม่มี (เพิ่มใหม่):
+
+เรียก addQuote(content, author) ได้ newQuote กลับมา
+เรียก addQuoteToDOM(newQuote) เพื่อแสดงบนหน้า
+ถ้ามี (แก้ไข):
+เรียก updateQuote(Number(id), newContent, newAuthor) ได้ updated กลับมา
+เรียก updateQuoteInDOM(updated) เพื่อแทนค่าบนหน้า
+หลังทำเสร็จ: form.reset() ให้ฟอร์มว่าง
+เคลียร์ค่า idInput ให้เป็นค่าว่าง ('') เพื่อไม่ให้ติด id เดิม
+
+ผูก event กับปุ่ม random
+เมื่อคลิก ให้เรียก showRandomQuote() เพื่อสุ่มและแสดงผลใน randomQuoteDisplay

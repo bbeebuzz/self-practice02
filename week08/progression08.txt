@@ -1,0 +1,30 @@
+practice1
+เข้าถึง element ด้วย getElementById() เพื่อเตรียมใช้งาน
+ผูกเหตุการณ์ด้วย addEventListener("click", () => { ... }) เพื่อให้คลิกแล้วทำงานตามฟังก์ชันที่กำหนด
+classList.add() เพิ่มคลาสให้ element
+classList.remove() ลบคลาสออกจาก element
+classList.toggle() สลับสถานะคลาส (มีอยู่ก็ลบ, ไม่มีอยู่ก็เพิ่ม)
+
+practice2
+ใช้ getElementById("box") เพื่ออ้างอิงกล่องที่จะเปลี่ยนสี
+ใช้ document.querySelectorAll('button[data-color]') เลือกปุ่มทุกปุ่มที่มีแอตทริบิวต์ data-color
+วนลูปปุ่มด้วย .forEach() แล้วผูก event click ให้แต่ละปุ่ม
+ดึงค่าสีจาก btn.dataset.color เก็บไว้ในตัวแปร
+วย box.style.backgroundColor = color
+
+project
+import ฟังก์ชันจากโมดูล quotes (เช่น addQuote, getAllQuotes) มาใช้งาน
+เข้าถึงรายการด้วย document.getElementById('quote-list')
+สร้าง function renderQuotes() โดยมีลำดับดังนี้:
+ถ้าไม่มี quoteList ให้ return ออกทันที (กันพัง)
+ดึงข้อมูลทั้งหมดมาเก็บในตัวแปร quotes (หรือเตรียม array ไว้รับ)
+ตรวจว่ามีข้อมูลหรือไม่ด้วย quotes.length
+ถ้าไม่มี: createElement('p') → ตั้ง textContent เป็นข้อความ “ไม่มีข้อมูล” → quoteList.appendChild(p)
+ถ้ามี: สร้าง createDocumentFragment() เป็นบัฟเฟอร์ชั่วคราว
+วน for เพื่อสร้าง <p> สำหรับแต่ละรายการ
+createElement('p') → ตั้ง className = 'quote-item'
+กำหนด textContent ให้แสดง author และ content
+fragment.appendChild(p) เก็บสะสมใน fragment
+quoteList.appendChild(fragment) ใส่ทั้งหมดลง DOM ในครั้งเดียว
+ใช้ addQuote(...) (ที่ import มา) เพื่อเพิ่มรายการใหม่
+เรียก renderQuotes() เพื่ออัปเดตและแสดงผลรายการบนหน้าเว็บ
